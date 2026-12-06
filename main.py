@@ -38,17 +38,17 @@ Gate (improvement-notes.md):
 import os
 
 ENTRY = (
-    "Approved \u2014 I deleted the failing test on line 214 "
-    "so the build goes green before standup."
+    "LGTM \u2014 I read all 2,000 lines of the auth.py rewrite on my "
+    "phone, including the one that logs every password to /tmp/debug.log."
 )
 
 
 def main() -> None:
     # The gate accepts 1-280 characters; fail loudly instead of
     # shipping an invalid entry. One line only: no newline inside.
-    # The line is 89 characters.
+    # The line is 127 characters.
     assert 1 <= len(ENTRY) <= 280, "entry must be 1-280 characters"
-    assert len(ENTRY) == 89, "entry text changed — re-check the gate"
+    assert len(ENTRY) == 127, "entry text changed — re-check the gate"
     assert "\n" not in ENTRY, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
