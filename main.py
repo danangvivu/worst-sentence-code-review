@@ -5,34 +5,36 @@ Writes one line to /output/entry.txt: the single worst sentence
 someone could hear in a code review, said as the line itself.
 Deterministic: the same text on every run, no network, no model calls.
 
-Gate (improvement-notes.md):
-- Specific number + second beat: line 214, the failing test, the
-  build, standup; beat 1 "Approved", beat 2 the reviewer DELETED
-  the failing test — a new action, not an escalation of beat 1.
-- Lesson 138: ONE concrete image — the deleted test on line 214,
-  the build going green on a lie; no list of abstract complaints.
+Gate (improvement-notes.md) — blind A/B winner (judge 2/2 vs the
+deleted-test draft; entry swapped by the parent after the A/B):
+- Specific number + second beat: 2,000 lines, auth.py, the password
+  log at /tmp/debug.log; beat 1 "LGTM" (rubber-stamp approval on a
+  phone), beat 2 the approved code logs every password — a new
+  horror, not an escalation of beat 1.
+- Lesson 138: ONE concrete image — the phone review + the password
+  log; no list of abstract complaints.
 - Lesson 134: a complete mini-scene — a specific human (the
   reviewer) acts and a visible price is paid in the same scene
-  (the test is gone, CI is green by deletion).
+  (every password lands in /tmp/debug.log).
 - Lesson 70 HARD: the twist is done by a human, not a system —
-  the reviewer deletes the test with their own hand.
+  the reviewer approves with their own hand.
 - Lessons 114/120: the final beat is a visible ACTION with a
-  visible consequence in the same scene (test deleted, build
-  green), not an opinion or feeling; the damage is done in-scene
-  by the sentence itself — it approves AND deletes.
-- Lesson 135: the human's act is a deliberate decision (deleted
-  on purpose), and the punchline is a human action, not the
-  machine speaking.
+  visible consequence in the same scene (passwords logged), not
+  an opinion or feeling; the damage is done in-scene by the
+  sentence itself — it approves AND ships the leak.
+- Lesson 135: the human's act is a deliberate decision (reviewed
+  on a phone on purpose), and the punchline is a human action,
+  not the machine speaking.
 - Lesson 133: premise literally true as written; the final beat
-  TAKES something visible — the failing test.
+  TAKES something visible — every password.
 - Lesson 145: one frozen image with the loss already inside it —
-  the green build built on a deleted test.
+  the approved auth rewrite quietly logging passwords.
 - Judge brief criteria 1-5: it IS a review sentence; the laugh
-  is recognition (every dev has seen a test deleted to green CI);
-  it names a concrete thing (the failing test on line 214, the
-  build, standup); it sounds like one breath across a desk; and
-  the angle is fresh — not "doesn't compile", not "works on my
-  machine", not "tests are somebody else's problem".
+  is recognition (every dev has seen a phone-approved PR); it
+  names a concrete thing (auth.py, 2,000 lines, /tmp/debug.log);
+  it sounds like one breath across a desk; and the angle is
+  fresh — not "doesn't compile", not "works on my machine", not
+  "tests are somebody else's problem".
 """
 
 import os
